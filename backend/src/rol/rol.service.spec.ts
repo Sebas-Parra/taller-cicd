@@ -1,4 +1,4 @@
-import { describe, beforeEach, it, expect, vi } from 'vitest';
+import { jest, describe, beforeEach, it, expect } from '@jest/globals';
 import {
   BadRequestException,
   ConflictException,
@@ -34,22 +34,22 @@ function errorPostgres(code: string) {
 describe('RolService', () => {
   let service: RolService;
   let repo: {
-    create: ReturnType<typeof vi.fn>;
-    save: ReturnType<typeof vi.fn>;
-    find: ReturnType<typeof vi.fn>;
-    findOneBy: ReturnType<typeof vi.fn>;
-    update: ReturnType<typeof vi.fn>;
-    delete: ReturnType<typeof vi.fn>;
+    create: jest.Mock<Fn>;
+    save: jest.Mock<Fn>;
+    find: jest.Mock<Fn>;
+    findOneBy: jest.Mock<Fn>;
+    update: jest.Mock<Fn>;
+    delete: jest.Mock<Fn>;
   };
 
   beforeEach(async () => {
     repo = {
-      create: vi.fn<Fn>(),
-      save: vi.fn<Fn>(),
-      find: vi.fn<Fn>(),
-      findOneBy: vi.fn<Fn>(),
-      update: vi.fn<Fn>(),
-      delete: vi.fn<Fn>(),
+      create: jest.fn<Fn>(),
+      save: jest.fn<Fn>(),
+      find: jest.fn<Fn>(),
+      findOneBy: jest.fn<Fn>(),
+      update: jest.fn<Fn>(),
+      delete: jest.fn<Fn>(),
     };
 
     const module: TestingModule = await Test.createTestingModule({
