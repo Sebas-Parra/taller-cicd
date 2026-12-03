@@ -22,7 +22,7 @@ export class RolService {
       const rol = this.rolRepository.create(createRolDto);
       return await this.rolRepository.save(rol);
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23505') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23505') {
         throw new ConflictException('El nombre del rol ya existe');
       }
       throw error;
@@ -57,7 +57,7 @@ export class RolService {
       }
       return await this.findOne(id);
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23505') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23505') {
         throw new ConflictException('El nombre del rol ya existe');
       }
       if (error instanceof NotFoundException) {
@@ -74,7 +74,7 @@ export class RolService {
         throw new NotFoundException(`Rol con ID ${id} no encontrado`);
       }
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23503') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23503') {
         throw new ConflictException('No se puede eliminar: hay usuarios asociados');
       }
       if (error instanceof NotFoundException) {

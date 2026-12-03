@@ -22,7 +22,7 @@ export class PersonaService {
       const persona = this.personaRepository.create(createPersonaDto);
       return await this.personaRepository.save(persona);
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23505') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23505') {
         throw new ConflictException('La identificación ya existe');
       }
       throw error;
@@ -57,7 +57,7 @@ export class PersonaService {
       }
       return await this.findOne(id);
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23505') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23505') {
         throw new ConflictException('La identificación ya existe');
       }
       if (error instanceof NotFoundException) {
@@ -74,7 +74,7 @@ export class PersonaService {
         throw new NotFoundException(`Persona con ID ${id} no encontrada`);
       }
     } catch (error) {
-      if (error instanceof QueryFailedError && (error as any).code === '23503') {
+      if (error instanceof QueryFailedError && (error.driverError as { code?: string }).code === '23503') {
         throw new ConflictException('No se puede eliminar: hay usuarios asociados');
       }
       if (error instanceof NotFoundException) {

@@ -11,6 +11,7 @@ import { CreateRolDto } from './dto/create-rol.dto.js';
 import { Rol } from './entities/rol.entity.js';
 import { RolService } from './rol.service.js';
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- los mocks deben aceptar cualquier valor simulado
 type Fn = (...args: any[]) => any;
 
 const ID = '550e8400-e29b-41d4-a716-446655440000';
@@ -246,6 +247,45 @@ describe('RolService', () => {
 
       // ASSERT
       await expect(accion).rejects.toThrow('conexión perdida');
+    });
+
+    it('E05: propaga un error desconocido al actualizar', async () => {
+      // ARRANGE
+      repo.update.mockRejectedValue(new Error('conexión perdida'));
+
+      // ACT
+      const accion = service.update(ID, { descripcion: 'Nueva descripción' });
+
+      // ASSERT
+      await expect(accion).rejects.toThrow('conexión perdida');
+      expect(repo.findOneBy).not.toHaveBeenCalled();
+    });
+
+    it('E06: propaga un error desconocido al eliminar', async () => {
+      // ARRANGE
+      repo.delete.mockRejectedValue(new Error('conexión perdida'));
+
+      // ACT
+      const accion = service.remove(ID);
+
+      // ASSERT
+      await expect(accion).rejects.toThrow('conexión perdida');
+    });
+
+    it('E07: no convierte en 409 otros errores de PostgreSQL', async () => {
+      // ARRANGE (23502 = columna NOT NULL sin valor)
+      repo.update.mockRejectedValue(errorPostgres('23502'));
+      repo.delete.mockRejectedValue(errorPostgres('23502'));
+
+      // ACT
+      const actualizar = service.update(ID, { descripcion: 'Nueva descripción' });
+      const eliminar = service.remove(ID);
+
+      // ASSERT
+      await expect(actualizar).rejects.toThrow(QueryFailedError);
+      await expect(actualizar).rejects.not.toThrow(ConflictException);
+      await expect(eliminar).rejects.toThrow(QueryFailedError);
+      await expect(eliminar).rejects.not.toThrow(ConflictException);
     });
   });
 });
