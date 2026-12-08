@@ -77,6 +77,19 @@ describe('PersonaService - Integracion', () => {
     expect(await repo.count()).toBe(1);
   });
 
+  it('PRUEBA DE INTEGRACION POR PARTES', async () => {
+    const dto = ejemplo();
+    const resultado = await service.create(dto);
+    const guardado = await repo.findOneBy({
+      id_persona: resultado.id_persona,
+    });
+
+    expect(resultado.id_persona).toBeDefined();
+    expect(guardado).not.toBeNull();
+    expect(guardado).toMatchObject(dto);
+    expect(await repo.count()).toBe(1);
+  });
+
   // I02: Escenario negativo
   it('I02: error por identificacion duplicada', async () => {
     const dto = ejemplo();
