@@ -85,7 +85,7 @@ describe('PersonaService', () => {
     // ASSERT
     expect(repo.create).toHaveBeenCalledWith(dtoEjemplo);
     expect(repo.save).toHaveBeenCalledWith(personaEjemplo);
-    expect(resultado).toEqual('Nombre incorrecto');
+    expect(resultado).toEqual(personaEjemplo);
   });
 
   it('C02: rechaza una identificación duplicada con 409', async () => {
