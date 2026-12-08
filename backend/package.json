@@ -20,7 +20,8 @@
     "test:cov": "node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage",
     "test:debug": "node --experimental-vm-modules --inspect-brk node_modules/jest/bin/jest.js --runInBand",
     "test:unit": "npm test -- --runInBand --testPathIgnorePatterns=persona.integration.spec.ts",
-    "test:integration": "node --env-file-if-exists=../.env --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/persona/persona.integration.spec.ts"
+    "test:integration": "node --env-file-if-exists=../.env --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand --runTestsByPath src/persona/persona.integration.spec.ts",
+    "test:unit:rol": "npm test -- --runInBand --runTestsByPath src/rol/rol.service.spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
