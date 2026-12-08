@@ -74,7 +74,7 @@ describe('PersonaService - Integracion', () => {
     expect(resultado.id_persona).toBeDefined();
     expect(guardado).not.toBeNull();
     expect(guardado).toMatchObject(dto);
-    expect(await repo.count()).toBe(1);
+    expect(await repo.count()).toBe(2); // FALLO INTENCIONAL: debe ser 1
   });
 
   it('PRUEBA DE INTEGRACION POR PARTES', async () => {
