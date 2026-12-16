@@ -28,7 +28,7 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   // Passport ya verificó firma y vencimiento; aquí se confirma que la cuenta siga activa.
   async validate(payload: PayloadJwt) {
     const usuario = await this.usuarios.findOneBy({ id_usuario: payload.sub });
-    if (!usuario || !usuario.estado || !usuario.correo_verificado) {
+    if (!usuario?.estado || !usuario.correo_verificado) {
       throw new UnauthorizedException('Cuenta no disponible');
     }
     // Roles leídos en cada petición: un cambio de rol aplica sin emitir un token nuevo.
