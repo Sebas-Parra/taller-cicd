@@ -23,7 +23,7 @@ jobs:
           cache: 'npm'
           cache-dependency-path: 'backend/package-lock.json'
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Pruebas unitarias y cobertura de PersonaService
         run: npm run test:unit -- --coverage --collectCoverageFrom=src/persona/persona.service.ts
       - name: Pruebas unitarias y cobertura de Rol
@@ -77,7 +77,7 @@ jobs:
           cache-dependency-path: 'backend/package-lock.json'
 
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Ejecutar pruebas de integracion
         run: npm run test:integration
@@ -120,7 +120,7 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Preparar base de autenticacion
         run: |
           if ! command -v psql >/dev/null 2>&1; then

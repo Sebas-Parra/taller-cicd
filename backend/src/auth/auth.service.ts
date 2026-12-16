@@ -136,7 +136,7 @@ export class AuthService {
   async login(dto: LoginDto) {
     const usuario = await this.usuarios.findOneBy({ username: dto.username });
     // El mismo mensaje para usuario inexistente o contraseña errónea no revela qué cuentas existen.
-    if (!usuario || !usuario.estado || !(await compare(dto.password, usuario.password_hash))) {
+    if (!usuario?.estado || !(await compare(dto.password, usuario.password_hash))) {
       throw new UnauthorizedException('Credenciales inválidas');
     }
     if (!usuario.correo_verificado) {
@@ -146,7 +146,7 @@ export class AuthService {
     return { access_token, token_type: 'Bearer', expires_in: '30m' };
   }
 
-  async listarUsuarios() {
+  listarUsuarios() {
     // No devolver nunca password_hash ni códigos de verificación.
     return this.db.query(`SELECT u.id_usuario, u.username, u.correo_verificado,
       p.nombres, p.apellidos
