@@ -7,9 +7,9 @@ import {
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { QueryFailedError } from 'typeorm';
-import { CreateRolDto } from './dto/create-rol.dto.js';
-import { Rol } from './entities/rol.entity.js';
-import { RolService } from './rol.service.js';
+import { CreateRolDto } from './dto/create-rol.dto';
+import { Rol } from './entities/rol.entity';
+import { RolService } from './rol.service';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- los mocks deben aceptar cualquier valor simulado
 type Fn = (...args: any[]) => any;

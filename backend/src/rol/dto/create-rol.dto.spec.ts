@@ -1,8 +1,8 @@
 import { describe, it, expect } from '@jest/globals';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { CreateRolDto } from './create-rol.dto.js';
-import { UpdateRolDto } from './update-rol.dto.js';
+import { CreateRolDto } from './create-rol.dto';
+import { UpdateRolDto } from './update-rol.dto';
 
 const valido = { nombre: 'Operador', descripcion: 'Rol para operadores del sistema' };
 

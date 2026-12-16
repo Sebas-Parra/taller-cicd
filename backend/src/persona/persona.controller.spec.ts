@@ -1,6 +1,6 @@
-import { probarControladorCrud } from '../../test/crud-controller.helper.js';
-import { PersonaController } from './persona.controller.js';
-import { PersonaService } from './persona.service.js';
+import { probarControladorCrud } from '../../test/crud-controller.helper';
+import { PersonaController } from './persona.controller';
+import { PersonaService } from './persona.service';
 
 probarControladorCrud({
   nombre: 'PersonaController',

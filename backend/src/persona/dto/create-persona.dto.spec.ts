@@ -1,8 +1,8 @@
 import { describe, it, expect } from '@jest/globals';
 import { plainToInstance } from 'class-transformer';
 import { validate } from 'class-validator';
-import { CreatePersonaDto } from './create-persona.dto.js';
-import { UpdatePersonaDto } from './update-persona.dto.js';
+import { CreatePersonaDto } from './create-persona.dto';
+import { UpdatePersonaDto } from './update-persona.dto';
 
 const valido = {
   nombres: 'Ana',
