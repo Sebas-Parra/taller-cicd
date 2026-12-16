@@ -6,9 +6,9 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, QueryFailedError } from 'typeorm';
-import { Rol } from './entities/rol.entity.js';
-import { CreateRolDto } from './dto/create-rol.dto.js';
-import { UpdateRolDto } from './dto/update-rol.dto.js';
+import { Rol } from './entities/rol.entity';
+import { CreateRolDto } from './dto/create-rol.dto';
+import { UpdateRolDto } from './dto/update-rol.dto';
 
 @Injectable()
 export class RolService {

@@ -1,6 +1,6 @@
-import { probarControladorCrud } from '../../test/crud-controller.helper.js';
-import { RolController } from './rol.controller.js';
-import { RolService } from './rol.service.js';
+import { probarControladorCrud } from '../../test/crud-controller.helper';
+import { RolController } from './rol.controller';
+import { RolService } from './rol.service';
 
 probarControladorCrud({
   nombre: 'RolController',

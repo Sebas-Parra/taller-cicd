@@ -6,9 +6,9 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository, QueryFailedError } from 'typeorm';
-import { Persona } from './entities/persona.entity.js';
-import { CreatePersonaDto } from './dto/create-persona.dto.js';
-import { UpdatePersonaDto } from './dto/update-persona.dto.js';
+import { Persona } from './entities/persona.entity';
+import { CreatePersonaDto } from './dto/create-persona.dto';
+import { UpdatePersonaDto } from './dto/update-persona.dto';
 
 @Injectable()
 export class PersonaService {

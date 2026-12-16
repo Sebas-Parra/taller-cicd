@@ -1,10 +1,10 @@
 import { describe, it, expect } from '@jest/globals';
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { RolModule } from './rol.module.js';
-import { RolController } from './rol.controller.js';
-import { RolService } from './rol.service.js';
-import { Rol } from './entities/rol.entity.js';
+import { RolModule } from './rol.module';
+import { RolController } from './rol.controller';
+import { RolService } from './rol.service';
+import { Rol } from './entities/rol.entity';
 
 describe('RolModule', () => {
   it('registra el controlador y el servicio con su repositorio', async () => {

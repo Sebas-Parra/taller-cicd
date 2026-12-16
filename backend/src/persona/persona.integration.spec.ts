@@ -3,9 +3,9 @@ import { ConflictException } from '@nestjs/common';
 import { Test, TestingModule } from '@nestjs/testing';
 import { TypeOrmModule, getRepositoryToken } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { PersonaService } from './persona.service.js';
-import { Persona } from './entities/persona.entity.js';
-import { CreatePersonaDto } from './dto/create-persona.dto.js';
+import { PersonaService } from './persona.service';
+import { Persona } from './entities/persona.entity';
+import { CreatePersonaDto } from './dto/create-persona.dto';
 
 describe('PersonaService - Integracion', () => {
   let modulo: TestingModule;
