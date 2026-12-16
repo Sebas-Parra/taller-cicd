@@ -1,10 +1,10 @@
 import { describe, it, expect } from '@jest/globals';
 import { Test } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
-import { PersonaModule } from './persona.module.js';
-import { PersonaController } from './persona.controller.js';
-import { PersonaService } from './persona.service.js';
-import { Persona } from './entities/persona.entity.js';
+import { PersonaModule } from './persona.module';
+import { PersonaController } from './persona.controller';
+import { PersonaService } from './persona.service';
+import { Persona } from './entities/persona.entity';
 
 describe('PersonaModule', () => {
   it('registra el controlador y el servicio con su repositorio', async () => {

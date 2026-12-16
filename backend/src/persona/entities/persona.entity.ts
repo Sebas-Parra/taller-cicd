@@ -22,7 +22,7 @@ export class Persona {
   correo: string;
 
   @Column({ type: 'varchar', length: 20, nullable: true })
-  telefono: string;
+  telefono: string | null;
 
   @Column({ type: 'boolean', default: true })
   estado: boolean;

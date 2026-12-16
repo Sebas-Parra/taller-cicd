@@ -7,9 +7,9 @@ import {
 import { Test, TestingModule } from '@nestjs/testing';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { QueryFailedError } from 'typeorm';
-import { CreatePersonaDto } from './dto/create-persona.dto.js';
-import { Persona } from './entities/persona.entity.js';
-import { PersonaService } from './persona.service.js';
+import { CreatePersonaDto } from './dto/create-persona.dto';
+import { Persona } from './entities/persona.entity';
+import { PersonaService } from './persona.service';
 
 // Función genérica para que los mocks acepten cualquier valor en mockResolvedValue.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- los mocks deben aceptar cualquier valor simulado
